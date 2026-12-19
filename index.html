@@ -1,311 +1,283 @@
-<!DOCTYPE html>
-<html lang="en">
-
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Biva — Portfolio</title>
-  <meta name="description"
-    content="Portfolio of Jannatul Tazrin Biva — Front‑End Software Engineer." />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
-    rel="stylesheet" />
-  <script src="https://cdn.tailwindcss.com"></script>
-  
-  <script src="https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js"></script>
-  <link rel="stylesheet" href="./css/style.css" />
-</head>
-
-<body>
-
-  <canvas id="stars" class="fixed inset-0 -z-10"></canvas>
-
-
-  <div class="lg:grid lg:grid-cols-[290px_1fr]">
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jannatul Tazrin Biva | Front-end Engineering & UX Research</title>
+<style>
+*{box-sizing:border-box}
+html{--bg:#101117;--panel:#1a1b24;--ink:#faf8f3;--soft:#bebfce;--line:#353641;--accent:#bbabff;scroll-padding-top:85px;color-scheme:dark}
+html.light{--bg:#f7f6f2;--panel:white;--ink:#181722;--soft:#525161;--line:#dcdbe2;--accent:#6440bf;color-scheme:light}
+body{margin:0;background:var(--bg);color:var(--soft);font:17px/1.6 Arial,sans-serif;overflow-wrap:anywhere}
+header{position:sticky;top:0;background:var(--bg);z-index:2;border-bottom:1px solid var(--line)}
+nav,main{width:min(90%,1160px);margin:auto}
+nav,.row,#contact div:has(>button),#contact a{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+nav{min-height:74px;font-size:15px;gap:26px}
+a,button{color:inherit;text-decoration:none;cursor:pointer}
+nav a:first-child{margin-right:auto;font-size:24px;letter-spacing:-1px;font-weight:bold;color:var(--ink)}
+button,.pill,#skills span{display:inline-block;font:inherit;font-size:15px;border:1px solid var(--line);border-radius:40px;background:transparent;padding:9px 18px}
+button:hover,a:hover{color:var(--accent);border-color:var(--accent)}
+.primary,button[aria-pressed=true],form button,.primary:hover{background:var(--accent);color:var(--bg);font-weight:bold}
+section{padding:55px 0;border-bottom:1px solid var(--line)}
+h1,h2,h3{color:var(--ink);line-height:1.07;letter-spacing:-.045em;margin:0}
+h1{font-size:clamp(54px,7vw,106px);line-height:.98;letter-spacing:-.065em;margin:22px 0}
+em{font-family:Georgia,serif;font-weight:400;color:var(--accent)}
+h2{font-size:clamp(34px,4vw,54px);margin-bottom:26px}
+h3{font-size:23px;margin:12px 0;letter-spacing:-.03em}
+p{margin:10px 0}
+#home{display:grid;grid-template-columns:1.2fr 1fr;align-items:center;gap:4%;padding:6vw 0}
+#home p{max-width:480px;font-size:20px;margin-bottom:28px}
+small,#work article>div,article span,label{font:13px/1.5 monospace;color:var(--accent)}
+small{text-transform:uppercase;letter-spacing:.13em}
+svg{width:100%;display:block;touch-action:pan-y}
+#work>div:last-child,#exp>div,#edu>div,#contact>div,#about>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+#exp>div,#contact>div{grid-template-columns:1fr 1fr}
+#about>div>div{grid-column:span 2;font-size:21px}
+article,#edu>div>div,form{padding:26px;border-radius:22px;background:var(--panel);border:1px solid var(--line)}
+#work .row{margin-bottom:24px;gap:7px}
+#work article:before{content:attr(data-num);display:block;font:italic 48px Georgia;margin-bottom:36px;color:var(--accent)}
+#work article:nth-child(2n){background:color-mix(in srgb,var(--accent) 10%,var(--panel))}
+#work article:hover{border-color:var(--accent)}
+article a{display:inline-block;margin-top:18px;color:var(--accent)}
+#skills span{margin:4px}
+#contact div:has(>button),#contact a{justify-content:space-between;margin-top:18px}
+input,textarea{width:100%;padding:12px;border:1px solid var(--line);background:var(--bg);border-radius:10px;font:inherit;margin:5px 0 14px}
+textarea{min-height:110px}
+footer{padding-top:40px;font-size:14px}
+@media(max-width:850px){#work>div:last-child,#edu>div{grid-template-columns:1fr 1fr}nav{gap:12px}nav a:nth-child(3),nav a:nth-child(4){display:none}}
+@media(max-width:680px){#home,#exp>div,#edu>div,#contact>div,#about>div,#work>div:last-child{grid-template-columns:1fr;gap:14px}#home{padding:42px 0 20px}svg{max-width:330px;margin:auto}#about>div>div{grid-column:auto}nav a:nth-child(5){display:none}button,.pill{padding:9px 12px}section{padding:36px 0}nav{min-height:62px}#home p{font-size:18px}}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}article{transition:.25s}#work article:hover{transform:translateY(-5px)}}
+</style></head>
+<body><header><nav><a href="#home">Biva<em>.dev</em></a><a href="#work">Projects</a><a href="#about">About</a><a href="#exp">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a><button id="theme">Light</button></nav></header>
+<main><section id="home"><div><small>Turku, Finland &nbsp; / &nbsp; Portfolio</small>
+<h1>Jannatul<br>Tazrin <em>Biva</em></h1>
+<p>I build web interfaces with React and Next.js and explore how AI can help evaluate usability.</p>
+<div class="row"><a class="pill primary" href="#work">View projects ↓</a><a class="pill" href="./public/docs/CV-Jannatul%20Tazrin%20Biva..pdf">View CV ↗</a></div></div>
+<svg viewBox="-250 -250 500 500" aria-hidden="true">
+<defs><linearGradient id="silk" x2="1" y2="1"><stop stop-color="#ffac85"/><stop offset=".32" stop-color="#ffc4ef"/><stop offset=".65" stop-color="#9871ff"/><stop offset="1" stop-color="#5066ff"/></linearGradient></defs>
+<circle r="232" fill="none" stroke="var(--line)" stroke-dasharray="3 7"/>
+<g stroke="url(#silk)" fill="none" stroke-width="2.4"><ellipse rx="159" ry="76" transform="rotate(0) translate(56 0) rotate(0)"/>
+<ellipse rx="159" ry="76" transform="rotate(4.7368421052631575) translate(59.92776779425279 0) rotate(8.59199204992797)"/>
+<ellipse rx="159" ry="76" transform="rotate(9.473684210526315) translate(63.61515828859318 0) rotate(16.658158756297574)"/>
+<ellipse rx="159" ry="76" transform="rotate(14.210526315789474) translate(66.83650514601186 0) rotate(23.70485500690094)"/>
+<ellipse rx="159" ry="76" transform="rotate(18.94736842105263) translate(69.39466365220045 0) rotate(29.300826739188498)"/>
+<ellipse rx="159" ry="76" transform="rotate(23.68421052631579) translate(71.13307586721015 0) rotate(33.10360345952221)"/>
+<ellipse rx="159" ry="76" transform="rotate(28.42105263157895) translate(71.94535188810671 0) rotate(34.880457255233445)"/>
+<ellipse rx="159" ry="76" transform="rotate(33.1578947368421) translate(71.78178085444355 0) rotate(34.522645619095286)"/>
+<ellipse rx="159" ry="76" transform="rotate(37.89473684210526) translate(70.65237322648092 0) rotate(32.052066432927006)"/>
+<ellipse rx="159" ry="76" transform="rotate(42.63157894736842) translate(68.62624815034229 0) rotate(27.619917828873774)"/>
+<ellipse rx="159" ry="76" transform="rotate(47.36842105263158) translate(65.82740340303468 0) rotate(21.497444944138376)"/>
+<ellipse rx="159" ry="76" transform="rotate(52.10526315789474) translate(62.42712679444751 0) rotate(14.05933986285393)"/>
+<ellipse rx="159" ry="76" transform="rotate(56.8421052631579) translate(58.63351344449175 0) rotate(5.760810659825691)"/>
+<ellipse rx="159" ry="76" transform="rotate(61.578947368421055) translate(54.67873047244269 0) rotate(-2.89027709153162)"/>
+<ellipse rx="159" ry="76" transform="rotate(66.3157894736842) translate(50.804808492725066 0) rotate(-11.36448142216392)"/>
+<ellipse rx="159" ry="76" transform="rotate(71.05263157894737) translate(47.248829470041166 0) rotate(-19.143185534284946)"/>
+<ellipse rx="159" ry="76" transform="rotate(75.78947368421052) translate(44.22841742922989 0) rotate(-25.750336873559604)"/>
+<ellipse rx="159" ry="76" transform="rotate(80.52631578947368) translate(41.92841998069618 0) rotate(-30.781581292227106)"/>
+<ellipse rx="159" ry="76" transform="rotate(85.26315789473684) translate(40.489595744970714 0) rotate(-33.92900930787656)"/>
+<ellipse rx="159" ry="76" transform="rotate(90) translate(40 0) rotate(-35)"/>
+<ellipse rx="159" ry="76" transform="rotate(94.73684210526316) translate(40.489595744970714 0) rotate(-33.92900930787657)"/>
+<ellipse rx="159" ry="76" transform="rotate(99.47368421052632) translate(41.92841998069618 0) rotate(-30.781581292227113)"/>
+<ellipse rx="159" ry="76" transform="rotate(104.21052631578948) translate(44.22841742922989 0) rotate(-25.750336873559604)"/>
+<ellipse rx="159" ry="76" transform="rotate(108.94736842105263) translate(47.24882947004117 0) rotate(-19.143185534284942)"/>
+<ellipse rx="159" ry="76" transform="rotate(113.6842105263158) translate(50.80480849272506 0) rotate(-11.36448142216393)"/>
+<ellipse rx="159" ry="76" transform="rotate(118.42105263157895) translate(54.67873047244267 0) rotate(-2.890277091531648)"/>
+<ellipse rx="159" ry="76" transform="rotate(123.15789473684211) translate(58.63351344449173 0) rotate(5.760810659825663)"/>
+<ellipse rx="159" ry="76" transform="rotate(127.89473684210526) translate(62.427126794447496 0) rotate(14.059339862853903)"/>
+<ellipse rx="159" ry="76" transform="rotate(132.6315789473684) translate(65.82740340303468 0) rotate(21.49744494413837)"/>
+<ellipse rx="159" ry="76" transform="rotate(137.3684210526316) translate(68.62624815034229 0) rotate(27.619917828873767)"/>
+<ellipse rx="159" ry="76" transform="rotate(142.10526315789474) translate(70.65237322648092 0) rotate(32.05206643292701)"/>
+<ellipse rx="159" ry="76" transform="rotate(146.8421052631579) translate(71.78178085444355 0) rotate(34.52264561909528)"/>
+<ellipse rx="159" ry="76" transform="rotate(151.57894736842104) translate(71.94535188810671 0) rotate(34.880457255233445)"/>
+<ellipse rx="159" ry="76" transform="rotate(156.31578947368422) translate(71.13307586721015 0) rotate(33.103603459522205)"/>
+<ellipse rx="159" ry="76" transform="rotate(161.05263157894737) translate(69.39466365220046 0) rotate(29.300826739188526)"/>
+<ellipse rx="159" ry="76" transform="rotate(165.78947368421052) translate(66.83650514601186 0) rotate(23.70485500690093)"/>
+<ellipse rx="159" ry="76" transform="rotate(170.52631578947367) translate(63.61515828859318 0) rotate(16.658158756297574)"/>
+<ellipse rx="159" ry="76" transform="rotate(175.26315789473685) translate(59.92776779425279 0) rotate(8.591992049927976)"/>
+<ellipse rx="159" ry="76" transform="rotate(180) translate(56.00000000000001 0) rotate(1.2858791391047208e-14)"/>
+<ellipse rx="159" ry="76" transform="rotate(184.73684210526315) translate(52.07223220574722 0) rotate(-8.591992049927951)"/>
+<ellipse rx="159" ry="76" transform="rotate(189.47368421052633) translate(48.384841711406835 0) rotate(-16.658158756297553)"/>
+<ellipse rx="159" ry="76" transform="rotate(194.21052631578948) translate(45.163494853988155 0) rotate(-23.70485500690091)"/>
+<ellipse rx="159" ry="76" transform="rotate(198.94736842105263) translate(42.605336347799536 0) rotate(-29.300826739188512)"/>
+<ellipse rx="159" ry="76" transform="rotate(203.68421052631578) translate(40.866924132789855 0) rotate(-33.1036034595222)"/>
+<ellipse rx="159" ry="76" transform="rotate(208.42105263157896) translate(40.054648111893286 0) rotate(-34.880457255233445)"/>
+<ellipse rx="159" ry="76" transform="rotate(213.1578947368421) translate(40.21821914555644 0) rotate(-34.52264561909529)"/>
+<ellipse rx="159" ry="76" transform="rotate(217.89473684210526) translate(41.34762677351908 0) rotate(-32.05206643292701)"/>
+<ellipse rx="159" ry="76" transform="rotate(222.6315789473684) translate(43.3737518496577 0) rotate(-27.61991782887378)"/>
+<ellipse rx="159" ry="76" transform="rotate(227.3684210526316) translate(46.172596596965306 0) rotate(-21.49744494413839)"/>
+<ellipse rx="159" ry="76" transform="rotate(232.10526315789474) translate(49.572873205552504 0) rotate(-14.059339862853898)"/>
+<ellipse rx="159" ry="76" transform="rotate(236.8421052631579) translate(53.366486555508246 0) rotate(-5.76081065982572)"/>
+<ellipse rx="159" ry="76" transform="rotate(241.57894736842104) translate(57.32126952755733 0) rotate(2.890277091531653)"/>
+<ellipse rx="159" ry="76" transform="rotate(246.31578947368422) translate(61.19519150727491 0) rotate(11.364481422163879)"/>
+<ellipse rx="159" ry="76" transform="rotate(251.05263157894737) translate(64.75117052995883 0) rotate(19.143185534284946)"/>
+<ellipse rx="159" ry="76" transform="rotate(255.78947368421052) translate(67.7715825707701 0) rotate(25.750336873559565)"/>
+<ellipse rx="159" ry="76" transform="rotate(260.5263157894737) translate(70.07158001930381 0) rotate(30.781581292227088)"/>
+<ellipse rx="159" ry="76" transform="rotate(265.2631578947368) translate(71.51040425502929 0) rotate(33.92900930787656)"/>
+<ellipse rx="159" ry="76" transform="rotate(270) translate(72 0) rotate(35)"/>
+<ellipse rx="159" ry="76" transform="rotate(274.7368421052632) translate(71.51040425502929 0) rotate(33.92900930787657)"/>
+<ellipse rx="159" ry="76" transform="rotate(279.4736842105263) translate(70.07158001930382 0) rotate(30.781581292227102)"/>
+<ellipse rx="159" ry="76" transform="rotate(284.2105263157895) translate(67.7715825707701 0) rotate(25.75033687355959)"/>
+<ellipse rx="159" ry="76" transform="rotate(288.94736842105266) translate(64.75117052995884 0) rotate(19.14318553428498)"/>
+<ellipse rx="159" ry="76" transform="rotate(293.6842105263158) translate(61.195191507274956 0) rotate(11.364481422163973)"/>
+<ellipse rx="159" ry="76" transform="rotate(298.42105263157896) translate(57.32126952755732 0) rotate(2.89027709153163)"/>
+<ellipse rx="159" ry="76" transform="rotate(303.1578947368421) translate(53.36648655550826 0) rotate(-5.760810659825681)"/>
+<ellipse rx="159" ry="76" transform="rotate(307.89473684210526) translate(49.5728732055525 0) rotate(-14.05933986285392)"/>
+<ellipse rx="159" ry="76" transform="rotate(312.63157894736844) translate(46.1725965969653 0) rotate(-21.497444944138408)"/>
+<ellipse rx="159" ry="76" transform="rotate(317.36842105263156) translate(43.37375184965771 0) rotate(-27.61991782887376)"/>
+<ellipse rx="159" ry="76" transform="rotate(322.10526315789474) translate(41.347626773519096 0) rotate(-32.05206643292697)"/>
+<ellipse rx="159" ry="76" transform="rotate(326.8421052631579) translate(40.218219145556446 0) rotate(-34.52264561909528)"/>
+<ellipse rx="159" ry="76" transform="rotate(331.57894736842104) translate(40.054648111893286 0) rotate(-34.880457255233445)"/>
+<ellipse rx="159" ry="76" transform="rotate(336.3157894736842) translate(40.86692413278983 0) rotate(-33.10360345952223)"/>
+<ellipse rx="159" ry="76" transform="rotate(341.05263157894734) translate(42.60533634779954 0) rotate(-29.300826739188498)"/>
+<ellipse rx="159" ry="76" transform="rotate(345.7894736842105) translate(45.16349485398816 0) rotate(-23.704855006900896)"/>
+<ellipse rx="159" ry="76" transform="rotate(350.5263157894737) translate(48.38484171140682 0) rotate(-16.658158756297585)"/>
+<ellipse rx="159" ry="76" transform="rotate(355.2631578947368) translate(52.07223220574718 0) rotate(-8.591992049928049)"/></g>
+<circle cx="164" cy="-164" r="8" fill="#ff996b"/></svg></section>
+<section id="work">
+        <h2>Selected projects</h2>
     
-    <aside id="sidebar"
-      class="lg:sticky lg:top-0 h-[100svh] p-6 lg:p-8 flex lg:flex-col items-center lg:items-start gap-6 border-r border-white/10 bg-black/20 backdrop-blur">
-      <a href="#home" class="text-2xl font-extrabold tracking-tight"><span class="grad-text">JTB</span><span
-          class="text-white/60">.dev</span></a>
-      <div class="mt-2 hidden lg:block text-white/60 text-sm">Front‑End • Next.js • TypeScript</div>
-      <nav class="mt-3 lg:mt-6 flex lg:flex-col gap-4 text-sm">
-        <a href="#about" class="flex items-center gap-3 text-white/70 hover:text-white"><span class="dot"></span>
-          About</a>
-        <a href="#exp" class="flex items-center gap-3 text-white/70 hover:text-white"><span class="dot"></span>
-          Experience</a>
-        <a href="#work" class="flex items-center gap-3 text-white/70 hover:text-white"><span class="dot"></span>
-          Projects</a>
-        <a href="#skills" class="flex items-center gap-3 text-white/70 hover:text-white"><span class="dot"></span>
-          Skills</a>
-        <a href="#edu" class="flex items-center gap-3 text-white/70 hover:text-white"><span class="dot"></span>
-          Education</a>
-        <a href="#contact" class="flex items-center gap-3 text-white/70 hover:text-white"><span class="dot"></span>
-          Contact</a>
-      </nav>
-      <div class="mt-auto hidden lg:flex flex-col gap-3">
-        <a href="https://github.com/JannatBiva" target="_blank"
-          class="btn btn-outline text-white/80 hover:text-white">GitHub ↗</a>
-        <a href="./public/docs/CV-Jannatul Tazrin Biva..pdf" class="btn btn-grad ring-grad">Download CV</a>
-      </div>
-    </aside>
+        <div class="row" id="filters"><button aria-pressed="true">All</button><button aria-pressed="false">Web</button><button aria-pressed="false">Research</button><button aria-pressed="false">Mobile</button></div>
 
-    
-    <main class="min-h-screen">
- 
-      <section id="home" class="px-6 lg:px-12 pt-12 pb-10">
-        <div class="neo rounded-3xl p-8 lg:p-12 grid lg:grid-cols-2 gap-8 items-center">
-          <div class="reveal">
-            <p class="uppercase tracking-[.25em] text-xs text-white/60">Hello, I’m</p>
-            <h1 class="mt-2 text-4xl lg:text-6xl font-extrabold leading-tight">Jannatul Tazrin <span
-                class="grad-text">Biva</span></h1>
-            <p class="mt-4 text-white/80 text-lg">Front‑End Software Engineer crafting fast, accessible, dark‑mode‑first
-              interfaces with React, Next.js, and TypeScript.</p>
-            <div class="mt-7 flex flex-wrap gap-3">
-              <a href="#work" class="btn btn-grad ring-grad">See Projects</a>
-              <a href="#contact" class="btn btn-outline">Contact</a>
-            </div>
-            <div class="mt-5 text-white/70 text-sm">📍 Turku, Finland · 📧 jannatultazrin01@gmail.com</div>
-          </div>
-          <div class="reveal">
-           
-            <div class="grid gap-4">
-              <div class="glass rounded-2xl p-5 card">
-                <div class="text-sm text-white/60">Latest</div>
-                <div class="mt-1 text-xl font-semibold">Static Page Development</div>
-                <p class="text-white/70 mt-1">Internship project with Next.js + TS + Tailwind, Redux cart & localStorage
-                  persist.</p>
-              </div>
-              <div class="glass rounded-2xl p-5 card">
-                <div class="text-sm text-white/60">Research</div>
-                <div class="mt-1 text-xl font-semibold">AI in Usability Testing</div>
-                <p class="text-white/70 mt-1">LLM‑assisted heuristic evaluation for web UI (thesis).</p>
-              </div>
-            </div>
-          </div>
+        <div>
+          <article data-kind="Web" data-num="01"><div>Next.js • Tailwind • Redux</div><h3>Static Page Development</h3><p>A shopping cart that keeps items saved between visits using localStorage.</p><a href="https://github.com/JannatBiva/static-page">View code ↗</a></article>
+          <article data-kind="Research" data-num="02"><div>Thesis • AI • Heuristics</div><h3>AI in Usability Testing</h3><p>Exploring LLMs as co‑evaluators for UX.</p></article>
+          <article data-kind="Web" data-num="03"><div>Next.js • TypeScript • A11y</div><h3>Wetopian Global</h3><p>Accessible UI with API integrations.</p></article>
+          <article data-kind="Mobile" data-num="04"><div>React Native • Expo</div><h3>DoneWithIt App</h3><p>Second‑hand marketplace prototype.</p><a href="https://github.com/JannatBiva/DoneWithIt">View code ↗</a></article>
+          <article data-kind="Web" data-num="05"><div>Three.js</div><h3>3D Shape View</h3><p>Interactive 3D object viewer.</p><a href="https://github.com/JannatBiva/3d-shape">View code ↗</a></article>
+          <article data-kind="Mobile" data-num="06"><div>Unity</div><h3>Learn with Fun (AR)</h3><p>Kids AR mobile app.</p></article>
         </div>
       </section>
-
-      <section id="about" class="px-6 lg:px-12 py-10">
-        <div class="grid lg:grid-cols-3 gap-8 items-start">
-          <h2 class="text-2xl font-bold u">About</h2>
-          <div class="lg:col-span-2 reveal text-white/80">
+<section id="about">
+        <div>
+          <h2>About</h2>
+          <div>
             I’m a Front‑End Software Engineer focused on modern web stacks — React, Next.js, TypeScript, Tailwind —
             shipping features, integrating APIs, and polishing UX. I enjoy turning complex requirements into elegant UIs
             that perform beautifully.
           </div>
         </div>
-      </section>
-
-
-      <section id="exp" class="px-6 lg:px-12 py-6">
-        <h2 class="text-2xl font-bold u mb-6">Experience</h2>
-        <div class="grid lg:grid-cols-2 gap-6">
-          <article class="glass rounded-2xl p-6 reveal card">
-            <div class="flex items-center justify-between">
-              <h3 class="font-semibold text-lg">Front‑End Software Engineer — CEO LYFE LLC</h3><span
-                class="text-xs text-white/60">May 2020 – Present</span>
+      </section><section id="exp">
+        <h2>Experience</h2>
+        <div>
+          <article>
+            <div>
+              <h3>Front‑End Software Engineer — CEO LYFE LLC</h3><span
+               >May 2020 – Present</span>
             </div>
-            <p class="text-white/75 mt-2">React/Next.js/TS development, API integration, deployments (Vercel & AWS),
+            <p>React/Next.js/TS development, API integration, deployments (Vercel & AWS),
               cross‑functional UI delivery.</p>
           </article>
-          <article class="glass rounded-2xl p-6 reveal card">
-            <div class="flex items-center justify-between">
-              <h3 class="font-semibold text-lg">Front‑End Developer — Wetopian Global</h3><span
-                class="text-xs text-white/60">Jan 2025 – Present</span>
+          <article>
+            <div>
+              <h3>Front‑End Developer — Wetopian Global</h3><span
+               >Jan 2025 – Present</span>
             </div>
-            <p class="text-white/75 mt-2">Responsive interfaces in Next.js + Tailwind + TypeScript, debugging and API
+            <p>Responsive interfaces in Next.js + Tailwind + TypeScript, debugging and API
               feature work.</p>
           </article>
-          <article class="glass rounded-2xl p-6 reveal card">
-            <div class="flex items-center justify-between">
-              <h3 class="font-semibold text-lg">Web Dev / Social Media — IELTS TODAY</h3><span
-                class="text-xs text-white/60">Oct 2019 – Dec 2024</span>
+          <article>
+            <div>
+              <h3>Web Dev / Social Media — IELTS TODAY</h3><span
+               >Oct 2019 – Dec 2024</span>
             </div>
-            <p class="text-white/75 mt-2">Content design with Canva, ad campaigns, and YouTube video editing to grow the
+            <p>Content design with Canva, ad campaigns, and YouTube video editing to grow the
               brand.</p>
           </article>
-          <article class="glass rounded-2xl p-6 reveal card">
-            <div class="flex items-center justify-between">
-              <h3 class="font-semibold text-lg">Web Designer & Developer — United English World</h3><span
-                class="text-xs text-white/60">2018 – 2019</span>
+          <article>
+            <div>
+              <h3>Web Designer & Developer — United English World</h3><span
+               >2018 – 2019</span>
             </div>
-            <p class="text-white/75 mt-2">Responsive websites with HTML/CSS/JS & WordPress, SEO tooling, and accessible
+            <p>Responsive websites with HTML/CSS/JS & WordPress, SEO tooling, and accessible
               design.</p>
           </article>
         </div>
-      </section>
-
-
-      <section id="work" class="px-6 lg:px-12 py-8">
-        <h2 class="text-2xl font-bold u mb-6">Projects</h2>
-    
-        <div id="projectsDynamic" class="grid md:grid-cols-2 xl:grid-cols-3 gap-6"></div>
-
-        <div class="grid md:grid-cols-2 xl:grid-cols-3 gap-6">
-          <div class="neo rounded-2xl p-6 reveal card">
-            <div class="text-sm text-white/60">Next.js • Tailwind • Redux</div>
-            <h3 class="mt-1 font-semibold">Static Page Development</h3>
-            <p class="text-white/70 mt-2">Cart UI, typed state, localStorage persist.</p>
+      </section><section id="skills"><h2>Skills</h2><span>JS/TS</span> <span>React</span> <span>Next.js</span> <span>Tailwind</span> <span>Redux Toolkit</span> <span>Node.js</span> <span>REST APIs</span> <span>Selenium</span> <span>Cucumber</span> <span>WordPress</span> <span>Figma</span> <span>Canva</span></section><section id="edu">
+        <h2>Education</h2>
+        <div>
+          <div>
+            <h3>MSc (Tech) — Software Engineering</h3>
+            <p>University of Turku • 2022–2025</p>
+            <p>CGPA 3.61/5.00</p>
           </div>
-          <div class="neo rounded-2xl p-6 reveal card">
-            <div class="text-sm text-white/60">Thesis • AI • Heuristics</div>
-            <h3 class="mt-1 font-semibold">AI in Usability Testing</h3>
-            <p class="text-white/70 mt-2">Exploring LLMs as co‑evaluators for UX.</p>
+          <div>
+            <h3>MSc — Engineering Design</h3>
+            <p>UiT The Arctic University of Norway • 2021–2022 (55/120 cr)</p>
           </div>
-          <div class="neo rounded-2xl p-6 reveal card">
-            <div class="text-sm text-white/60">Next.js • TypeScript • A11y</div>
-            <h3 class="mt-1 font-semibold">Wetopian Global</h3>
-            <p class="text-white/70 mt-2">Accessible UI with API integrations.</p>
-          </div>
-          <div class="neo rounded-2xl p-6 reveal card">
-            <div class="text-sm text-white/60">React Native • Expo</div>
-            <h3 class="mt-1 font-semibold">DoneWithIt App</h3>
-            <p class="text-white/70 mt-2">Second‑hand marketplace prototype.</p>
-          </div>
-          <div class="neo rounded-2xl p-6 reveal card">
-            <div class="text-sm text-white/60">Three.js</div>
-            <h3 class="mt-1 font-semibold">3D Shape View</h3>
-            <p class="text-white/70 mt-2">Interactive 3D object viewer.</p>
-          </div>
-          <div class="neo rounded-2xl p-6 reveal card">
-            <div class="text-sm text-white/60">Unity</div>
-            <h3 class="mt-1 font-semibold">Learn with Fun (AR)</h3>
-            <p class="text-white/70 mt-2">Kids AR mobile app.</p>
+          <div>
+            <h3>BSc — EEE</h3>
+            <p>BRAC University • 2014–2018</p>
+            <p>CGPA 3.22/4.00</p>
           </div>
         </div>
       </section>
-
-      <section id="skills" class="px-6 lg:px-12 py-10">
-        <h2 class="text-2xl font-bold u mb-6">Skills</h2>
-        <div class="grid md:grid-cols-3 gap-20 items-start">
-          <div class="reveal flex gap-4">
-            <div class="ring" style="--p:90"><span>JS/TS</span></div>
-            <div class="ring" style="--p:88"><span>React</span></div>
-            <div class="ring" style="--p:85"><span>Next.js</span></div>
-          </div>
-          <div class="reveal md:col-span-2">
-            <div class="glass rounded-2xl p-5 text-sm">
-              <div class="flex flex-wrap gap-2">
-                <span class="px-3 py-1 rounded-full border border-white/15">Tailwind</span>
-                <span class="px-3 py-1 rounded-full border border-white/15">Redux Toolkit</span>
-                <span class="px-3 py-1 rounded-full border border-white/15">Node.js</span>
-                <span class="px-3 py-1 rounded-full border border-white/15">REST APIs</span>
-                <span class="px-3 py-1 rounded-full border border-white/15">Selenium</span>
-                <span class="px-3 py-1 rounded-full border border-white/15">Cucumber</span>
-                <span class="px-3 py-1 rounded-full border border-white/15">WordPress</span>
-                <span class="px-3 py-1 rounded-full border border-white/15">Figma</span>
-                <span class="px-3 py-1 rounded-full border border-white/15">Canva</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-
-      <section id="edu" class="px-6 lg:px-12 py-8">
-        <h2 class="text-2xl font-bold u mb-6">Education</h2>
-        <div class="grid md:grid-cols-3 gap-6">
-          <div class="neo rounded-2xl p-6 reveal">
-            <h3 class="font-semibold">MSc (Tech) — Software Engineering</h3>
-            <p class="text-white/70">University of Turku • 2022–2025</p>
-            <p class="text-white/60 text-sm">CGPA 3.61/5.00</p>
-          </div>
-          <div class="neo rounded-2xl p-6 reveal">
-            <h3 class="font-semibold">MSc — Engineering Design</h3>
-            <p class="text-white/70">UiT The Arctic University of Norway • 2021–2022 (55/120 cr)</p>
-          </div>
-          <div class="neo rounded-2xl p-6 reveal">
-            <h3 class="font-semibold">BSc — EEE</h3>
-            <p class="text-white/70">BRAC University • 2014–2018</p>
-            <p class="text-white/60 text-sm">CGPA 3.22/4.00</p>
-          </div>
-        </div>
-      </section>
-
-      <section id="contact" class="px-6 lg:px-12 py-14">
-        <div class="grid lg:grid-cols-2 gap-8">
-          <div class="reveal">
-            <h2 class="text-2xl font-bold u">Get in touch</h2>
-            <p class="text-white/75 mt-2">Open to frontend roles, UI engineering, and EdTech/AI‑adjacent projects.</p>
-            <div class="mt-6 grid gap-3">
-              <div class="glass rounded-xl p-4 flex items-center justify-between">
-                <div class="flex items-center gap-3 text-white/80">📧 jannatultazrin01@gmail.com</div>
-                <button class="px-3 py-1 rounded-lg border border-white/15" data-copy="jannatultazrin01@gmail.com"
+<section id="contact">
+        <div>
+          <div>
+            <h2>Get in touch</h2>
+            <p>Open to frontend roles, UI engineering, and EdTech/AI‑adjacent projects.</p>
+            <div>
+              <div>
+                <div> jannatultazrin01@gmail.com</div>
+                <button data-copy="jannatultazrin01@gmail.com"
                   data-label="Copy">Copy</button>
               </div>
-              <div class="glass rounded-xl p-4 flex items-center justify-between">
-                <div class="flex items-center gap-3 text-white/80">📞 +358 469083999</div>
-                <button class="px-3 py-1 rounded-lg border border-white/15" data-copy="+358469083999"
+              <div>
+                <div> +358 469083999</div>
+                <button data-copy="+358469083999"
                   data-label="Copy">Copy</button>
               </div>
-              <a class="glass rounded-xl p-4 flex items-center justify-between hover:bg-white/10"
+              <a
                 href="https://github.com/JannatBiva" target="_blank" rel="noreferrer">
-                <div class="flex items-center gap-3 text-white/80">🐙 github.com/JannatBiva</div>
+                <div> github.com/JannatBiva</div>
                 <span>↗</span>
               </a>
             </div>
           </div>
-          <form class="neo rounded-2xl p-6 grid gap-4 reveal" id="contactForm"
+          <form id="contactForm"
             action="https://formspree.io/f/mnnglwrj" method="POST">
             <div>
-              <label class="text-sm text-white/70">Your name</label>
-              <input name="name" required
-                class="w-full mt-1 bg-white/5 border border-white/10 rounded-xl px-4 py-3 outline-none focus:ring-2 focus:ring-fuchsia-500"
+              <label for="name">Your name</label><input id="name" name="name" required
+               
                 placeholder="Name" />
             </div>
             <div>
-              <label class="text-sm text-white/70">Your email</label>
-              <input name="email" type="email" required
-                class="w-full mt-1 bg-white/5 border border-white/10 rounded-xl px-4 py-3 outline-none focus:ring-2 focus:ring-fuchsia-500"
+              <label for="email">Your email</label><input id="email" name="email" type="email" required
+               
                 placeholder="email@example.com" />
             </div>
             <div>
-              <label class="text-sm text-white/70">Message</label>
-              <textarea name="message" required
-                class="w-full mt-1 bg-white/5 border border-white/10 rounded-xl px-4 py-3 h-32 outline-none focus:ring-2 focus:ring-fuchsia-500"
+              <label for="message">Message</label><textarea id="message" name="message" required
+               
                 placeholder="Hello! I'd like to collaborate on..."></textarea>
             </div>
-            <button class="btn btn-grad">Send</button>
-            <p id="contactStatus" class="text-xs text-white/50"></p>
+            <button>Send</button>
+            <p id="contactStatus"></p>
           </form>
 
         </div>
-        <footer class="text-center text-white/60 pt-10 pb-6">© <span id="y"></span> Jannatul Tazrin Biva • Portfolio
+        <footer>© <span id="y"></span> Jannatul Tazrin Biva • Portfolio
         </footer>
-      </section>
-    </main>
-  </div>
-
-  <script src="./js/main.js">
- 
-  (async function loadRepos(){
-    const box = document.getElementById('projectsDynamic');
-    if(!box) return;
-
-    try {
-      const res = await fetch('https://api.github.com/users/JannatBiva/repos?sort=updated&per_page=6');
-      if(!res.ok) throw new Error('GitHub API error');
-      const repos = await res.json();
-
-      box.innerHTML = repos.map(r => `
-        <div class="neo rounded-2xl p-6 reveal card">
-          <div class="text-sm text-white/60">${r.language || 'Repo'}</div>
-          <h3 class="mt-1 font-semibold">${r.name}</h3>
-          <p class="text-white/70 mt-2">${(r.description || 'No description').slice(0,140)}</p>
-          <div class="mt-4 text-sm text-white/60">★ ${r.stargazers_count} • Updated ${new Date(r.updated_at).toLocaleDateString()}</div>
-          <a class="mt-4 inline-block btn btn-outline" href="${r.html_url}" target="_blank" rel="noreferrer">View Repo ↗</a>
-        </div>
-      `).join('');
-      box.querySelectorAll('.reveal').forEach(n => n.classList.add('show'));
-    } catch (e) {
-      console.error(e);
-    }
-  })();
-
-
-  </script>
-
-</body>
-
-</html>
+      </section></main>
+<script>
+const root=document.documentElement, toggle=document.querySelector('#theme');
+function theme(light){
+ root.classList.toggle('light',light);
+ toggle.textContent=light?'Dark':'Light';
+ toggle.setAttribute('aria-label','Switch to '+toggle.textContent+' mode');
+}
+try{theme(localStorage.getItem('theme')==='light')}catch{theme(false)}
+toggle.onclick=()=>{theme(!root.classList.contains('light'));try{localStorage.setItem('theme',root.className)}catch{}};
+document.querySelectorAll('#filters button').forEach(b=>b.onclick=()=>{
+ document.querySelectorAll('#filters button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+ document.querySelectorAll('#work article').forEach(x=>x.hidden=b.textContent!=='All'&&b.textContent!==x.dataset.kind);
+});
+const art=document.querySelector('svg');
+art.onpointermove=e=>{
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ const box=art.getBoundingClientRect();
+ art.querySelector('g').setAttribute('transform','rotate('+((e.clientX-box.left)/box.width-.5)*70+')');
+};
+document.querySelector('#y').textContent=new Date().getFullYear();
+document.querySelectorAll('[data-copy]').forEach(b=>b.onclick=async()=>{
+ try{await navigator.clipboard.writeText(b.dataset.copy);b.textContent='Copied'}catch{b.textContent='Select text to copy'}
+ setTimeout(()=>b.textContent='Copy',2000);
+});
+</script></body></html>
